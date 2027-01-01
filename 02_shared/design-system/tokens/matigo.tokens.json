@@ -1,0 +1,48 @@
+{
+  "color": {
+    "forest": {
+      "value": "#04130E",
+      "type": "color"
+    },
+    "emerald": {
+      "value": "#10B981",
+      "type": "color"
+    },
+    "deepGreen": {
+      "value": "#064E3B",
+      "type": "color"
+    },
+    "champagne": {
+      "value": "#D4AF37",
+      "type": "color"
+    },
+    "ivory": {
+      "value": "#F5F1E6",
+      "type": "color"
+    }
+  },
+  "typography": {
+    "ui": {
+      "value": "Inter, sans-serif",
+      "type": "fontFamily"
+    },
+    "display": {
+      "value": "Sora, sans-serif",
+      "type": "fontFamily"
+    }
+  },
+  "radius": {
+    "small": {
+      "value": "10px",
+      "type": "borderRadius"
+    },
+    "medium": {
+      "value": "18px",
+      "type": "borderRadius"
+    },
+    "large": {
+      "value": "28px",
+      "type": "borderRadius"
+    }
+  }
+}

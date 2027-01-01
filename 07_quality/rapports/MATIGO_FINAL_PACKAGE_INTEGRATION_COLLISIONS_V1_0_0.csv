@@ -1,0 +1,9 @@
+path,source_archives,decision,reason
+backend/routes/api.php,"Backend1 base; Backend complement; RBAC Core",KEEP_RBAC_CORE,"Central router loads Backend2 and complement routes inside RBAC middleware; do not overwrite with complement business ZIP"
+backend/routes/console.php,"Backend1 base; Backend complement",KEEP_BACKEND_COMPLEMENT,"Contains base commands plus Outbox dispatch command and schedule"
+backend/database/seeders/DatabaseSeeder.php,"Backend1 base; RBAC Core",KEEP_RBAC_CORE,"Calls the central MatigoRbacSeeder"
+backend/app/Modules/IdentityAccess/Application/PermissionChecker.php,"Backend1 base; RBAC Core",KEEP_RBAC_CORE,"Adds read.all to read permission candidates"
+backend/app/Modules/IdentityAccess/Presentation/Http/LoanReadController.php,"Backend complement; RBAC Core",IDENTICAL_CONTENTS_KEEP_ONE,"SHA-256 hashes match"
+backend/app/Http/Middleware/EnforceMatigoBackend2Access.php,"RBAC Backend2 Adapter; RBAC Complement",KEEP_RBAC_COMPLEMENT,"Latest middleware dispatches to dedicated Backend2 and complement allowlists"
+backend/app/Modules/IdentityAccess/Application/Backend2PermissionMap.php,"RBAC Backend2 Adapter; RBAC Complement",KEEP_RBAC_COMPLEMENT,"Complement-specific routes removed from base map and resolved by dedicated map"
+backend/tests/Unit/Backend2PermissionMapTest.php,"RBAC Backend2 Adapter; RBAC Complement",KEEP_RBAC_COMPLEMENT,"Regression tests updated for separated route maps"

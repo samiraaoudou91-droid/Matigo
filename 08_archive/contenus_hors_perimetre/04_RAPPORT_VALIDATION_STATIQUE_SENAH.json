@@ -1,0 +1,146 @@
+{
+  "package": "07_CONTRATS_DATA_MARTS_DATA_MINING_V1_1_0",
+  "version": "1.1.0",
+  "created_utc": "2026-12-27T14:32:56.624155Z",
+  "validation_scope": "STATIC_PACKAGE_ONLY_NOT_APPLICATION_TESTS",
+  "overall_static_result": "PASS",
+  "counts": {
+    "input_schemas": 5,
+    "output_schemas": 5,
+    "all_json_schemas": 21,
+    "csv_files": 3,
+    "examples_validated": 10,
+    "openapi_refs": 55
+  },
+  "checks": {
+    "json_schemas_draft_2020_12_valid": true,
+    "five_input_examples_valid": true,
+    "five_output_examples_valid": true,
+    "synthetic_draft_model_allowed": true,
+    "synthetic_approved_model_rejected": true,
+    "draft_model_cannot_be_production_eligible": true,
+    "algorithm_must_match_model_family": true,
+    "financial_training_requires_label_definition_and_labels": true,
+    "anomaly_metric_unit_must_match_metric_code": true,
+    "physical_mapping_remains_explicitly_pending": true,
+    "all_senah_modules_represented_in_integration_matrix": true,
+    "required_api_routes_present": true,
+    "openapi_3_1_yaml_unique_keys_and_refs_valid": true,
+    "csv_structures_consistent": true,
+    "required_deliverables_present": true
+  },
+  "example_results": [
+    {
+      "example": "01_ENTREE_PREVISION_PRODUCTION.json",
+      "schema": "01_PREVISION_PRODUCTION.input.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "02_ENTREE_DETECTION_ANOMALIES.json",
+      "schema": "02_DETECTION_ANOMALIES.input.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "03_ENTREE_CLASSIFICATION_RISQUES_FINANCIERS.json",
+      "schema": "03_CLASSIFICATION_RISQUES_FINANCIERS.input.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "04_ENTREE_SEGMENTATION.json",
+      "schema": "04_SEGMENTATION.input.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "05_ENTREE_REGLES_ASSOCIATION.json",
+      "schema": "05_REGLES_ASSOCIATION.input.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "01_SORTIE_PREVISION_PRODUCTION.json",
+      "schema": "01_PREVISION_PRODUCTION.output.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "02_SORTIE_DETECTION_ANOMALIES.json",
+      "schema": "02_DETECTION_ANOMALIES.output.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "03_SORTIE_CLASSIFICATION_RISQUES_FINANCIERS.json",
+      "schema": "03_CLASSIFICATION_RISQUES_FINANCIERS.output.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "04_SORTIE_SEGMENTATION.json",
+      "schema": "04_SEGMENTATION.output.schema.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "example": "05_SORTIE_REGLES_ASSOCIATION.json",
+      "schema": "05_REGLES_ASSOCIATION.output.schema.json",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "csv_reports": [
+    {
+      "file": "04_QUALITE/03_CATALOGUE_REGLES_QUALITE.csv",
+      "rows_including_header": 21,
+      "columns": 7,
+      "consistent": true
+    },
+    {
+      "file": "09_COMPATIBILITE/01_MATRICE_COMPATIBILITE.csv",
+      "rows_including_header": 6,
+      "columns": 7,
+      "consistent": true
+    },
+    {
+      "file": "10_MAPPING_POSTGRESQL/01_MAPPING_PHYSIQUE_A_COMPLETER.csv",
+      "rows_including_header": 21,
+      "columns": 18,
+      "consistent": true
+    }
+  ],
+  "openapi_ref_errors": [],
+  "missing_required_files": [],
+  "guardrail_negative_checks": {
+    "synthetic_approved_rejected": true,
+    "draft_production_eligibility_rejected": true,
+    "family_algorithm_mismatch_rejected": true,
+    "risk_training_without_labels_rejected": true,
+    "anomaly_wrong_unit_rejected": true
+  },
+  "not_performed": [
+    "application unit/integration/security/performance tests",
+    "project command execution",
+    "PostgreSQL connection or DDL execution",
+    "MPD physical mapping review",
+    "ETL execution or data loading",
+    "model training/scoring",
+    "API deployment or frontend/backend integration",
+    "compatibility verification against the existing Python source packages"
+  ],
+  "limitations": [
+    "Physical PostgreSQL names/types/keys remain pending actual MPD/DDL review.",
+    "The financial risk classification family remains blocked pending approved, trustworthy business labels.",
+    "JSON Schema cannot enforce cross-record arithmetic, database referential integrity, RBAC, cryptographic verification, transactional atomicity or runtime promotion rules; backend enforcement is mandatory.",
+    "OpenAPI and RBAC are target specifications, not implemented endpoints or access controls.",
+    "All included fixtures are synthetic and fictitious; they are not SNH observations or evidence of authorization."
+  ],
+  "package_integrity": {
+    "zip_testzip": "PASS",
+    "zip_entries": 77,
+    "manifest_files": 76,
+    "sha256_manifest": "PASS"
+  }
+}

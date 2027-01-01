@@ -1,0 +1,15 @@
+/.phpunit.cache
+/.phpunit.result.cache
+/.env
+/.env.*
+!.env.example
+/vendor
+/node_modules
+/public/build
+/public/hot
+/storage/*.key
+/storage/app/private/**
+/storage/logs/*.log
+.phpunit.cache
+.DS_Store
+Thumbs.db

@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  title: MATIGO Business API
+  version: 1.0.0
+  description: API métier versionnée du Backend 2. Toutes les routes métier sont protégées par Sanctum et les permissions MATIGO.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 100
+      description: Obligatoire sur les mutations marquées idempotentes ; exclu des transferts de fichiers.
+  schemas:
+    SuccessEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success: { type: boolean, const: true }
+        data: {}
+        meta: { type: object, additionalProperties: true }
+    ErrorEnvelope:
+      type: object
+      required: [success, message]
+      properties:
+        success: { type: boolean, const: false }
+        message: { type: string }
+        errors: { type: [object, 'null'], additionalProperties: true }
+        meta: { type: object, additionalProperties: true }
+paths:
+  /demandes:
+    get:
+      summary: Lister les demandes visibles par l'utilisateur
+      responses:
+        '200': { description: Liste paginée }
+        '403': { description: Permission refusée }
+    post:
+      summary: Créer une demande avec ses lignes
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif, lignes]
+              properties:
+                motif: { type: string, maxLength: 250 }
+                priorite: { type: string, enum: [BASSE, NORMALE, HAUTE, URGENTE] }
+                observation: { type: [string, 'null'] }
+                lignes:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: object
+                    required: [id_article, quantite_demandee]
+                    properties:
+                      id_article: { type: integer, minimum: 1 }
+                      quantite_demandee: { type: string, pattern: '^[0-9]{1,13}(\\.[0-9]{1,2})?$' }
+                      designation_demandee: { type: string, maxLength: 150 }
+                      description: { type: string, maxLength: 500 }
+      responses:
+        '201': { description: Demande créée en brouillon }
+        '422': { description: Données invalides }
+  /demandes/{id}/soumettre:
+    post:
+      summary: Soumettre une demande au workflow actif
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202': { description: Circuit de validation démarré }
+        '422': { description: Workflow non configuré ou demande non soumissible }
+  /workflows/{id}/actions:
+    post:
+      summary: Approuver, rejeter ou retourner une étape
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [APPROUVER, REJETER, RETOUR] }
+                commentaire: { type: string, maxLength: 5000 }
+                quantites_approuvees:
+                  type: array
+                  items:
+                    type: object
+                    required: [id_ligne_demande, quantite_approuvee]
+                    properties:
+                      id_ligne_demande: { type: integer }
+                      quantite_approuvee: { type: string }
+      responses:
+        '201': { description: Action enregistrée }
+        '403': { description: Permission d'étape absente ou séparation des tâches violée }
+        '422': { description: Transition invalide }
+  /stocks:
+    get:
+      summary: Consulter les soldes calculés à partir du journal des mouvements
+      responses:
+        '200': { description: Liste paginée des articles et soldes }
+  /stocks/mouvements:
+    post:
+      summary: Enregistrer un mouvement de stock sécurisé
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type_mouvement, id_article, quantite]
+              properties:
+                type_mouvement: { type: string, enum: [ENTREE_RECEPTION, SORTIE_DEMANDE, AJUSTEMENT_POSITIF, AJUSTEMENT_NEGATIF] }
+                id_article: { type: integer }
+                quantite: { type: string, example: '12.50' }
+                id_ligne_reception: { type: integer }
+                id_ligne_demande: { type: integer }
+                motif: { type: string, maxLength: 250 }
+      responses:
+        '201': { description: Mouvement enregistré }
+        '422': { description: Source, statut ou quantité non conforme }
+  /commandes:
+    post:
+      summary: Créer une commande et ses lignes
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      responses:
+        '201': { description: Commande créée }
+        '422': { description: Approvisionnement, fournisseur ou lignes invalides }
+  /receptions:
+    post:
+      summary: Créer une réception partielle et ses lignes
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      responses:
+        '201': { description: Réception créée en contrôle }
+        '422': { description: Quantité reçue excédentaire ou source incohérente }
+  /documents:
+    post:
+      summary: Déposer un document privé
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [type_entite, id_entite, fichier]
+              properties:
+                type_entite: { type: string, enum: [DEMANDE, COMMANDE, RECEPTION, BIEN, INCIDENT] }
+                id_entite: { type: integer }
+                fichier: { type: string, format: binary }
+      responses:
+        '201': { description: Document stocké dans le dépôt privé }
+        '422': { description: Type, taille ou contenu non autorisé }

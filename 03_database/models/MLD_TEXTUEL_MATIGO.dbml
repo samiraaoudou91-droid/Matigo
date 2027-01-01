@@ -1,0 +1,500 @@
+
+Project MATIGO {
+  database_type: 'PostgreSQL'
+  Note: 'Modele logique definitif de gestion et de tracabilite de la comptabilite-matieres de l IAI-Cameroun'
+}
+
+// ======================================================
+// 1. REFERENTIELS
+// ======================================================
+
+Table CATEGORIE {
+  id_categorie int [pk, increment]
+  nom_categorie varchar(100) [not null, unique]
+  description varchar(500)
+  type_gestion varchar(30) [not null, note: 'BIEN_DURABLE ou CONSOMMABLE']
+  statut varchar(30) [not null, default: 'ACTIF']
+
+  checks {
+    `type_gestion IN ('BIEN_DURABLE', 'CONSOMMABLE')`
+  }
+}
+
+Table ARTICLE {
+  id_article int [pk, increment]
+  reference_article varchar(50) [not null, unique]
+  designation varchar(150) [not null]
+  description varchar(500)
+  unite_mesure varchar(50) [not null]
+  seuil_alert decimal(15,2) [not null, default: 0]
+  stock_initial decimal(15,2) [not null, default: 0]
+  statut varchar(30) [not null, default: 'ACTIF']
+  id_categorie int [not null]
+
+  checks {
+    `seuil_alert >= 0`
+    `stock_initial >= 0`
+  }
+}
+
+Table FOURNISSEUR {
+  id_fournisseur int [pk, increment]
+  raison_sociale varchar(100)
+  nom_entreprise varchar(150) [not null]
+  adresse varchar(150)
+  telephone varchar(30)
+  email varchar(100)
+  statut varchar(30) [not null, default: 'ACTIF']
+}
+
+Table SERVICE {
+  id_service int [pk, increment]
+  nom_service varchar(100) [not null, unique]
+  description varchar(250)
+  statut varchar(30) [not null, default: 'ACTIF']
+}
+
+Table ROLE {
+  id_role int [pk, increment]
+  nom_role varchar(80) [not null, unique]
+  description varchar(250)
+}
+
+Table ORGANISME {
+  id_organisme int [pk, increment]
+  nom_organisme varchar(150) [not null]
+  type_organisme varchar(50)
+  adresse varchar(150)
+  email varchar(100)
+  telephone varchar(30)
+}
+
+// ======================================================
+// 2. UTILISATEURS ET SECURITE
+// ======================================================
+
+Table UTILISATEUR {
+  id_user int [pk, increment]
+  nom varchar(80) [not null]
+  prenom varchar(80)
+  email varchar(120) [not null, unique]
+  date_creation timestamp [not null, default: `now()`]
+  telephone varchar(30)
+  mot_de_passe varchar(255) [not null]
+  statut varchar(30) [not null, default: 'ACTIF']
+  id_service int
+  id_role int [not null]
+}
+
+Table JOURNAL_AUDIT {
+  id_journal int [pk, increment]
+  date_action timestamp [not null, default: `now()`]
+  action varchar(80) [not null]
+  entite_concernee varchar(100) [not null]
+  identifiant_enregistrement int
+  adresse_ip inet
+  details text
+  valeur_avant jsonb
+  valeur_apres jsonb
+  id_user int
+}
+
+// ======================================================
+// 3. DEMANDES ET APPROVISIONNEMENTS
+// ======================================================
+
+Table DEMANDE {
+  id_demande int [pk, increment]
+  reference_demande varchar(50) [not null, unique]
+  date_demande timestamp [not null, default: `now()`]
+  motif varchar(250) [not null]
+  priorite varchar(30) [not null, default: 'NORMALE']
+  statut varchar(30) [not null, default: 'EN_ATTENTE']
+  observation text
+  decision varchar(30)
+  motif_decision varchar(250)
+  date_decision timestamp
+  id_user int [not null, note: 'Demandeur']
+  id_decideur int [note: 'Utilisateur ayant pris la decision']
+}
+
+Table LIGNE_DEMANDE {
+  id_ligne_demande int [pk, increment]
+  quantite_demandee decimal(15,2) [not null]
+  quantite_approuvee decimal(15,2) [not null, default: 0]
+  quantite_servie decimal(15,2) [not null, default: 0]
+  designation_demandee varchar(150)
+  description varchar(500)
+  id_article int [not null]
+  id_demande int [not null]
+
+  checks {
+    `quantite_demandee > 0`
+    `quantite_approuvee >= 0 AND quantite_approuvee <= quantite_demandee`
+    `quantite_servie >= 0 AND quantite_servie <= quantite_approuvee`
+  }
+}
+
+Table APPROVISIONNEMENT {
+  id_approv int [pk, increment]
+  reference_approv varchar(50) [not null, unique]
+  date_approv date [not null]
+  motif varchar(250)
+  statut varchar(30) [not null, default: 'EN_PREPARATION']
+  observation text
+  id_user int [not null]
+  id_demande int
+}
+
+Table COMMANDE {
+  id_commande int [pk, increment]
+  reference_commande varchar(50) [not null, unique]
+  date_commande date [not null]
+  statut varchar(30) [not null, default: 'EN_ATTENTE']
+  observation text
+  id_fournisseur int [not null]
+  id_approv int [not null]
+}
+
+Table LIGNE_COMMANDE {
+  id_ligne_commande int [pk, increment]
+  designation varchar(150) [not null]
+  type_element varchar(30) [not null]
+  quantite decimal(15,2) [not null]
+  prix_unitaire decimal(15,2) [not null]
+  montant_ligne decimal(15,2) [not null]
+  id_article int [not null]
+  id_commande int [not null]
+
+  checks {
+    `type_element IN ('BIEN_DURABLE', 'CONSOMMABLE')`
+    `quantite > 0`
+    `prix_unitaire >= 0`
+    `montant_ligne = quantite * prix_unitaire`
+  }
+}
+
+Table RECEPTION {
+  id_reception int [pk, increment]
+  reference_reception varchar(50) [not null, unique]
+  date_reception timestamp [not null, default: `now()`]
+  observation text
+  statut varchar(30) [not null, default: 'EN_CONTROLE']
+  id_user int [not null]
+  id_commande int [not null]
+}
+
+Table LIGNE_RECEPTION {
+  id_ligne_reception int [pk, increment]
+  designation varchar(150)
+  type_element varchar(30) [not null]
+  quantite_recue decimal(15,2) [not null]
+  quantite_conforme decimal(15,2) [not null]
+  observation text
+  id_ligne_commande int [not null]
+  id_reception int [not null]
+
+  checks {
+    `type_element IN ('BIEN_DURABLE', 'CONSOMMABLE')`
+    `quantite_recue >= 0`
+    `quantite_conforme >= 0 AND quantite_conforme <= quantite_recue`
+  }
+
+  indexes {
+    (id_ligne_commande, id_reception) [unique]
+  }
+}
+
+// ======================================================
+// 4. GESTION DES BIENS ET DES MOUVEMENTS
+// ======================================================
+
+Table BIEN {
+  id_bien int [pk, increment]
+  code_inventaire varchar(60) [not null, unique]
+  designation varchar(150) [not null]
+  marque varchar(80)
+  description text
+  modele varchar(80)
+  numero_serie varchar(100)
+  date_acquisition date
+  valeur_acquisition decimal(15,2)
+  etat_actuel varchar(40)
+  code_qr varchar(255) [unique]
+  date_mise_service date
+  statut varchar(40) [not null, default: 'EN_SERVICE']
+  id_ligne_reception int
+  id_article int [not null]
+
+  checks {
+    `valeur_acquisition IS NULL OR valeur_acquisition >= 0`
+  }
+}
+
+Table AFFECTATION {
+  id_affectation int [pk, increment]
+  date_affectation timestamp [not null, default: `now()`]
+  motif varchar(250)
+  observation text
+  statut varchar(30) [not null, default: 'ACTIVE']
+  id_user int [not null, note: 'Beneficiaire']
+  id_agent_enregistrement int [not null]
+  id_bien int [not null]
+}
+
+Table MOUVEMENT_BIEN {
+  id_mouv int [pk, increment]
+  date_mouv timestamp [not null, default: `now()`]
+  type_mouv varchar(50) [not null]
+  origine varchar(150)
+  destination varchar(150)
+  motif varchar(250)
+  observation text
+  id_affectation int
+  id_bien int [not null]
+  id_user int [not null, note: 'Agent ayant enregistre le mouvement']
+}
+
+Table INCIDENT {
+  id_incident int [pk, increment]
+  nature_incident varchar(80) [not null]
+  description text
+  statut varchar(30) [not null, default: 'SIGNALE']
+  niveau_urgence varchar(30)
+  date_signalement timestamp [not null, default: `now()`]
+  date_resolution timestamp
+  id_user int [not null]
+  id_bien int
+}
+
+Table OPERATION_MAINTENANCE {
+  id_operation int [pk, increment]
+  date_planification date [not null]
+  date_realisation date
+  cout_estime decimal(15,2)
+  cout_reel decimal(15,2)
+  statut varchar(30) [not null, default: 'PLANIFIEE']
+  id_incident int
+  id_resultat int
+  id_user int [not null]
+  id_categorie int [not null]
+
+  checks {
+    `cout_estime IS NULL OR cout_estime >= 0`
+    `cout_reel IS NULL OR cout_reel >= 0`
+    `id_incident IS NOT NULL OR id_resultat IS NOT NULL`
+  }
+}
+
+// ======================================================
+// 5. GESTION DES STOCKS CONSOMMABLES
+// ======================================================
+
+Table MOUVEMENT_STOCK {
+  id_mouvement_stock int [pk, increment]
+  date_mouvement timestamp [not null, default: `now()`]
+  type_mouvement varchar(40) [not null]
+  quantite decimal(15,2) [not null]
+  stock_avant decimal(15,2) [not null]
+  stock_apres decimal(15,2) [not null]
+  motif varchar(250)
+  id_article int [not null]
+  id_user int [not null]
+  id_ligne_reception int
+  id_ligne_demande int
+
+  checks {
+    `type_mouvement IN ('ENTREE_RECEPTION', 'SORTIE_DEMANDE', 'AJUSTEMENT_POSITIF', 'AJUSTEMENT_NEGATIF')`
+    `quantite > 0`
+    `stock_avant >= 0 AND stock_apres >= 0`
+    `(type_mouvement = 'ENTREE_RECEPTION' AND id_ligne_reception IS NOT NULL AND id_ligne_demande IS NULL AND stock_apres = stock_avant + quantite) OR (type_mouvement = 'SORTIE_DEMANDE' AND id_ligne_demande IS NOT NULL AND id_ligne_reception IS NULL AND stock_apres = stock_avant - quantite) OR (type_mouvement = 'AJUSTEMENT_POSITIF' AND id_ligne_reception IS NULL AND id_ligne_demande IS NULL AND stock_apres = stock_avant + quantite) OR (type_mouvement = 'AJUSTEMENT_NEGATIF' AND id_ligne_reception IS NULL AND id_ligne_demande IS NULL AND stock_apres = stock_avant - quantite)`
+  }
+}
+
+// ======================================================
+// 6. INVENTAIRES
+// ======================================================
+
+Table CAMPAGNE_INVENTAIRE {
+  id_campagne int [pk, increment]
+  date_debut date [not null]
+  date_fin date
+  statut varchar(30) [not null, default: 'EN_PREPARATION']
+  objectif varchar(250)
+  observation text
+  id_user int [not null]
+
+  checks {
+    `date_fin IS NULL OR date_fin >= date_debut`
+  }
+}
+
+Table RESULTAT_INVENTAIRE {
+  id_resultat int [pk, increment]
+  libelle_etat varchar(100) [not null]
+  quantite_constatee decimal(15,2) [not null]
+  observation text
+  id_categorie int [not null]
+  id_campagne int [not null]
+
+  checks {
+    `quantite_constatee >= 0`
+  }
+
+  indexes {
+    (id_campagne, id_categorie, libelle_etat) [unique]
+  }
+}
+
+// ======================================================
+// 7. PRETS
+// ======================================================
+
+Table PRET {
+  id_pret int [pk, increment]
+  date_pret date [not null]
+  date_retour_prevue date [not null]
+  motif varchar(250)
+  statut varchar(30) [not null, default: 'EN_COURS']
+  observation text
+  id_user int [not null]
+  id_organisme int [not null]
+
+  checks {
+    `date_retour_prevue >= date_pret`
+  }
+}
+
+Table LIGNE_PRET {
+  id_ligne_pret int [pk, increment]
+  date_retour_effective date
+  etat_depart varchar(50)
+  etat_retour varchar(50)
+  observation text
+  id_bien int [not null]
+  id_pret int [not null]
+
+  indexes {
+    (id_pret, id_bien) [unique]
+  }
+}
+
+// ======================================================
+// 8. COMMUNICATION INTERNE
+// ======================================================
+
+Table CONVERSATION {
+  id_conversation int [pk, increment]
+  date_creation timestamp [not null, default: `now()`]
+  titre varchar(150)
+  type_conversation varchar(30) [not null]
+  id_createur int [not null]
+
+  checks {
+    `type_conversation IN ('PRIVEE', 'GROUPE')`
+  }
+}
+
+Table PARTICIPATION {
+  id_participation int [pk, increment]
+  date_adhesion timestamp [not null, default: `now()`]
+  statut varchar(30) [not null, default: 'ACTIF']
+  id_conversation int [not null]
+  id_user int [not null]
+
+  indexes {
+    (id_conversation, id_user) [unique]
+  }
+}
+
+Table MESSAGE {
+  id_message int [pk, increment]
+  contenu text [not null]
+  date_envoi timestamp [not null, default: `now()`]
+  statut varchar(30) [not null, default: 'ENVOYE']
+  id_user int [not null]
+  id_conversation int [not null]
+}
+
+Table NOTIFICATION {
+  id_notification int [pk, increment]
+  titre varchar(150) [not null]
+  contenu text [not null]
+  type_notification varchar(50)
+  statut_lecture varchar(20) [not null, default: 'NON_LUE']
+  date_envoi timestamp [not null, default: `now()`]
+  id_user int [not null]
+}
+
+// ======================================================
+// 9. RELATIONS - CLES ETRANGERES
+// ======================================================
+
+// Referentiels
+Ref: ARTICLE.id_categorie > CATEGORIE.id_categorie
+Ref: UTILISATEUR.id_service > SERVICE.id_service
+Ref: UTILISATEUR.id_role > ROLE.id_role
+
+// Demandes
+Ref: DEMANDE.id_user > UTILISATEUR.id_user
+Ref: DEMANDE.id_decideur > UTILISATEUR.id_user
+Ref: LIGNE_DEMANDE.id_demande > DEMANDE.id_demande
+Ref: LIGNE_DEMANDE.id_article > ARTICLE.id_article
+
+// Approvisionnement et commandes
+Ref: APPROVISIONNEMENT.id_user > UTILISATEUR.id_user
+Ref: APPROVISIONNEMENT.id_demande > DEMANDE.id_demande
+Ref: COMMANDE.id_approv > APPROVISIONNEMENT.id_approv
+Ref: COMMANDE.id_fournisseur > FOURNISSEUR.id_fournisseur
+Ref: LIGNE_COMMANDE.id_commande > COMMANDE.id_commande
+Ref: LIGNE_COMMANDE.id_article > ARTICLE.id_article
+Ref: RECEPTION.id_commande > COMMANDE.id_commande
+Ref: RECEPTION.id_user > UTILISATEUR.id_user
+Ref: LIGNE_RECEPTION.id_reception > RECEPTION.id_reception
+Ref: LIGNE_RECEPTION.id_ligne_commande > LIGNE_COMMANDE.id_ligne_commande
+
+// Biens
+Ref: BIEN.id_article > ARTICLE.id_article
+Ref: BIEN.id_ligne_reception > LIGNE_RECEPTION.id_ligne_reception
+Ref: AFFECTATION.id_user > UTILISATEUR.id_user
+Ref: AFFECTATION.id_agent_enregistrement > UTILISATEUR.id_user
+Ref: AFFECTATION.id_bien > BIEN.id_bien
+Ref: MOUVEMENT_BIEN.id_bien > BIEN.id_bien
+Ref: MOUVEMENT_BIEN.id_affectation > AFFECTATION.id_affectation
+Ref: MOUVEMENT_BIEN.id_user > UTILISATEUR.id_user
+
+// Incidents et maintenance
+Ref: INCIDENT.id_user > UTILISATEUR.id_user
+Ref: INCIDENT.id_bien > BIEN.id_bien
+Ref: OPERATION_MAINTENANCE.id_incident > INCIDENT.id_incident
+Ref: OPERATION_MAINTENANCE.id_resultat > RESULTAT_INVENTAIRE.id_resultat
+Ref: OPERATION_MAINTENANCE.id_user > UTILISATEUR.id_user
+Ref: OPERATION_MAINTENANCE.id_categorie > CATEGORIE.id_categorie
+
+// Stocks
+Ref: MOUVEMENT_STOCK.id_article > ARTICLE.id_article
+Ref: MOUVEMENT_STOCK.id_user > UTILISATEUR.id_user
+Ref: MOUVEMENT_STOCK.id_ligne_reception > LIGNE_RECEPTION.id_ligne_reception
+Ref: MOUVEMENT_STOCK.id_ligne_demande > LIGNE_DEMANDE.id_ligne_demande
+
+// Inventaires
+Ref: CAMPAGNE_INVENTAIRE.id_user > UTILISATEUR.id_user
+Ref: RESULTAT_INVENTAIRE.id_categorie > CATEGORIE.id_categorie
+Ref: RESULTAT_INVENTAIRE.id_campagne > CAMPAGNE_INVENTAIRE.id_campagne
+
+// Prets
+Ref: PRET.id_user > UTILISATEUR.id_user
+Ref: PRET.id_organisme > ORGANISME.id_organisme
+Ref: LIGNE_PRET.id_pret > PRET.id_pret
+Ref: LIGNE_PRET.id_bien > BIEN.id_bien
+
+// Communication
+Ref: CONVERSATION.id_createur > UTILISATEUR.id_user
+Ref: PARTICIPATION.id_conversation > CONVERSATION.id_conversation
+Ref: PARTICIPATION.id_user > UTILISATEUR.id_user
+Ref: MESSAGE.id_conversation > CONVERSATION.id_conversation
+Ref: MESSAGE.id_user > UTILISATEUR.id_user
+Ref: NOTIFICATION.id_user > UTILISATEUR.id_user
+
+// Audit
+Ref: JOURNAL_AUDIT.id_user > UTILISATEUR.id_user

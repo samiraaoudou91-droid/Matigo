@@ -1,0 +1,28 @@
+# Secrets et environnements
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# PHP / Laravel
+**/vendor/
+**/storage/*.key
+**/bootstrap/cache/*.php
+
+# Web / Node
+**/node_modules/
+**/dist/
+**/.vite/
+**/*.tsbuildinfo
+
+# Flutter / Dart
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

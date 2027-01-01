@@ -1,0 +1,57 @@
+﻿code_permission;libelle;Administrateur technique;Représentant résident;Directeur administratif et financier;Sous-directrice comptabilité matières et patrimoine;Chef de service comptabilité matières et patrimoine;Requérant
+user.manage;Administrer les comptes utilisateurs;OUI;NON;NON;NON;NON;NON
+role.manage;Administrer les rôles et leurs habilitations;OUI;NON;NON;NON;NON;NON
+profile.update.self;Modifier son profil non sensible;OUI;OUI;OUI;OUI;OUI;OUI
+workflow.manage;Configurer les circuits de validation;NON;NON;NON;OUI;NON;NON
+workflow.read.all;Consulter les circuits et historiques globaux;NON;OUI;OUI;OUI;OUI;NON
+workflow.demande.validation_service;Valider une demande au niveau du service;NON;NON;NON;NON;OUI;NON
+workflow.demande.validation_patrimoine;Valider une demande au niveau du patrimoine;NON;NON;NON;OUI;NON;NON
+workflow.demande.validation_financiere;Valider une demande au niveau financier;NON;NON;OUI;NON;NON;NON
+workflow.demande.validation_direction;Prendre la décision de direction sur une demande;NON;OUI;NON;NON;NON;NON
+audit.read;Consulter le journal d’audit;NON;OUI;OUI;OUI;NON;NON
+communication.use;Utiliser la messagerie interne;NON;OUI;OUI;OUI;OUI;OUI
+supplier.read;Consulter les fournisseurs;NON;OUI;OUI;OUI;OUI;NON
+supplier.manage;Créer et modifier les fournisseurs;NON;NON;NON;OUI;NON;NON
+referential.read;Consulter les référentiels services et organismes;NON;OUI;OUI;OUI;OUI;NON
+referential.manage;Administrer les référentiels services et organismes;NON;NON;NON;OUI;NON;NON
+inventory.read;Consulter le catalogue et les données d’inventaire autorisées;NON;OUI;OUI;OUI;OUI;OUI
+inventory.read.all;Consulter toutes les campagnes et données d’inventaire;NON;OUI;OUI;OUI;OUI;NON
+inventory.manage;Gérer les articles, catégories et campagnes;NON;NON;NON;OUI;OUI;NON
+inventory.scan.record;Enregistrer les relevés physiques d’inventaire;NON;NON;NON;NON;OUI;NON
+inventory.campaign.close;Clôturer une campagne d’inventaire;NON;NON;NON;OUI;NON;NON
+stock.read;Consulter les stocks et mouvements;NON;OUI;OUI;OUI;OUI;NON
+stock.entry;Enregistrer les entrées de stock;NON;NON;NON;OUI;OUI;NON
+stock.exit;Enregistrer les sorties de stock;NON;NON;NON;OUI;OUI;NON
+stock.adjust;Effectuer les ajustements de stock;NON;NON;NON;OUI;NON;NON
+asset.read;Consulter le patrimoine global;NON;OUI;OUI;OUI;OUI;NON
+asset.read.own;Consulter uniquement ses biens affectés;NON;NON;NON;NON;NON;OUI
+asset.manage;Créer et modifier les biens patrimoniaux;NON;NON;NON;OUI;OUI;NON
+asset.assign;Affecter et restituer les biens;NON;NON;NON;OUI;OUI;NON
+maintenance.read;Consulter ses incidents et opérations;NON;NON;NON;OUI;OUI;OUI
+maintenance.read.all;Consulter tous les incidents et opérations;NON;OUI;OUI;OUI;OUI;NON
+maintenance.manage;Gérer les incidents et opérations de maintenance;NON;NON;NON;OUI;OUI;NON
+maintenance.report;Signaler un incident sans administrer la maintenance;NON;NON;NON;OUI;OUI;OUI
+procurement.read;Consulter les approvisionnements;NON;OUI;OUI;OUI;OUI;NON
+procurement.manage;Gérer les approvisionnements;NON;NON;NON;OUI;OUI;NON
+order.read;Consulter les commandes;NON;OUI;OUI;OUI;OUI;NON
+order.manage;Créer et gérer les commandes;NON;NON;NON;OUI;OUI;NON
+receiving.read;Consulter les réceptions;NON;OUI;OUI;OUI;OUI;NON
+receiving.manage;Droit métier de compatibilité pour les réceptions;NON;NON;NON;OUI;OUI;NON
+receiving.record;Enregistrer une réception;NON;NON;NON;NON;OUI;NON
+receiving.validate;Valider une réception;NON;NON;NON;OUI;NON;NON
+request.create;Créer une demande personnelle;NON;NON;NON;NON;NON;OUI
+request.update;Modifier sa demande en brouillon ou retournée;NON;NON;NON;NON;NON;OUI
+request.read;Consulter ses propres demandes;NON;NON;NON;NON;NON;OUI
+request.read.all;Consulter toutes les demandes;NON;OUI;OUI;OUI;OUI;NON
+request.submit;Soumettre sa propre demande;NON;NON;NON;NON;NON;OUI
+request.update.any;Modifier une demande appartenant à un tiers;NON;NON;NON;NON;NON;NON
+request.submit.any;Soumettre une demande appartenant à un tiers;NON;NON;NON;NON;NON;NON
+request.approve;Permission historique de validation de demande;NON;NON;NON;NON;NON;NON
+request.reject;Permission historique de rejet de demande;NON;NON;NON;NON;NON;NON
+loan.read;Consulter ses prêts autorisés;NON;OUI;OUI;OUI;OUI;NON
+loan.read.all;Consulter tous les prêts;NON;OUI;OUI;OUI;OUI;NON
+loan.manage;Créer et gérer les prêts et restitutions;NON;NON;NON;OUI;OUI;NON
+document.manage;Déposer des documents pour les entités autorisées;NON;NON;NON;OUI;OUI;NON
+document.read.all;Consulter et télécharger tous les documents;NON;OUI;OUI;OUI;OUI;NON
+document.upload.own.request;Joindre un document à sa propre demande;NON;NON;NON;NON;NON;OUI
+document.read.own.request;Consulter les documents de ses propres demandes;NON;NON;NON;NON;NON;OUI

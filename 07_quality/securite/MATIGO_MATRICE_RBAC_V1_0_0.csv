@@ -1,0 +1,54 @@
+permission;AT;RR;DAF;SD;CS;RQ;statut;portee
+user.manage;X;;;;;;EXISTANTE;administration des comptes
+role.manage;X;;;;;;EXISTANTE;administration des roles et permissions
+workflow.manage;;;;X;;;EXISTANTE;configuration des circuits
+workflow.read.all;;X;X;X;X;;EXISTANTE;lecture globale des workflows
+audit.read;;X;X;X;;;EXISTANTE;lecture du journal
+communication.use;;X;X;X;X;X;EXISTANTE;messagerie interne
+supplier.read;;X;X;X;X;;EXISTANTE;lecture fournisseurs
+supplier.manage;;;;X;;;EXISTANTE;gestion fournisseurs
+inventory.read;;X;X;X;X;X;EXISTANTE;catalogue articles et campagnes propres
+inventory.read.all;;X;X;X;X;;EXISTANTE;lecture globale campagnes
+inventory.manage;;;;X;X;;EXISTANTE;gestion articles campagnes et inventaires
+stock.read;;X;X;X;X;;EXISTANTE;lecture globale stocks
+stock.entry;;;;X;X;;EXISTANTE;entrees stock
+stock.exit;;;;X;X;;EXISTANTE;sorties stock
+stock.adjust;;;;X;;;EXISTANTE;ajustement reserve SD
+asset.read;;X;X;X;X;;EXISTANTE;lecture globale patrimoine
+asset.manage;;;;X;X;;EXISTANTE;gestion biens
+asset.assign;;;;X;X;;EXISTANTE;affectation restitution
+maintenance.read;;X;X;X;X;X;EXISTANTE;donnees propres pour RQ
+maintenance.read.all;;X;X;X;X;;EXISTANTE;lecture globale maintenance
+maintenance.manage;;;;X;X;;EXISTANTE;gestion incidents et maintenance
+procurement.read;;X;X;X;X;;EXISTANTE;lecture approvisionnements
+procurement.manage;;;;X;X;;EXISTANTE;gestion approvisionnements
+order.read;;X;X;X;X;;EXISTANTE;lecture commandes
+order.manage;;;;X;X;;EXISTANTE;gestion commandes
+receiving.read;;X;X;X;X;;EXISTANTE;lecture receptions
+receiving.manage;;;;X;X;;EXISTANTE_A_PROTEGER;gestion actuelle enregistrement et validation
+request.create;;;;;;X;EXISTANTE;propre
+request.update;;;;;;X;EXISTANTE;propre brouillon ou retour
+request.read;;;;;;X;EXISTANTE;propre
+request.submit;;;;;;X;EXISTANTE;propre
+request.read.all;;X;X;X;X;;EXISTANTE;globale
+request.update.any;;;;;;;EXISTANTE_NON_ATTRIBUEE;aucun
+request.submit.any;;;;;;;EXISTANTE_NON_ATTRIBUEE;aucun
+request.approve;;;;;;;EXISTANTE_NON_ATTRIBUEE;permission historique workflow dynamique
+request.reject;;;;;;;EXISTANTE_NON_ATTRIBUEE;permission historique workflow dynamique
+loan.read;;X;X;X;X;X;EXISTANTE;propre selon service
+loan.read.all;;X;X;X;X;;EXISTANTE;globale
+loan.manage;;;;X;X;;EXISTANTE;gestion prêts
+document.manage;;;;X;X;;EXISTANTE;depot documents
+document.read.all;;X;X;X;;;EXISTANTE;lecture globale documents
+workflow.demande.validation_service;;;;;X;;A_CREER;visa CS
+workflow.demande.validation_patrimoine;;;;X;;;A_CREER;visa SD
+workflow.demande.validation_financiere;;;X;;;;A_CREER;visa DAF
+workflow.demande.validation_direction;;X;;;;;A_CREER;decision RR
+receiving.record;;;;;X;;A_CREER;enregistrement reception
+receiving.validate;;;;X;;;A_CREER;validation reception
+inventory.scan.record;;;;;X;;A_CREER;releve inventaire
+inventory.campaign.close;;;;X;;;A_CREER;cloture inventaire
+maintenance.report;;;;X;X;X;A_CREER;signalement limite incident
+asset.read.own;;;;;;X;A_CREER;biens affectes au requerant
+document.upload.own.request;;;;;;X;A_CREER;fichier sur demande propre
+profile.update.self;X;X;X;X;X;X;A_CREER;modification profil non sensible propre

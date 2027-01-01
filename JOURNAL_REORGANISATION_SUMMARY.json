@@ -1,0 +1,18 @@
+{
+  "source_archive": "MATIGO(1).zip",
+  "source_file_count": 231,
+  "conserved_source_file_count": 231,
+  "missing_source_file_count": 0,
+  "preservation_rate_percent": 100.0,
+  "active_backend_release_sha256": "948b3eb5e54b0ee3340830295b625b696005d2709109299f56aee59353126c7d",
+  "active_backend_extracted_file_count": 176,
+  "active_backend_php_lint_checked": 115,
+  "active_backend_php_lint_failures": 0,
+  "web_scaffold_files": 20,
+  "mobile_scaffold_files": 9,
+  "json_config_files_validated": 5,
+  "database_modified": false,
+  "laravel_http_phpunit_postgresql_integration_tests_run": false,
+  "flutter_build_run": false,
+  "vue_build_run": false
+}

@@ -1,0 +1,17 @@
+﻿path,source,sha256,decision,kept_source
+app/Http/Middleware/EnforceMatigoBackend2Access.php,RBAC Backend 2 Adapter V1.0.0,b178e8f616d954d5665f8ae47133896f499feb86c7d4be8442c27e4d889070a6,SUPERSEDED,RBAC Backend complément V1.0.0
+app/Http/Middleware/EnforceMatigoBackend2Access.php,RBAC Backend complément V1.0.0,92b8068808b6df477e60ba3546fd358e6dac83bb0a56af53b37c2be8907f29d2,KEEP,RBAC Backend complément V1.0.0
+app/Modules/IdentityAccess/Application/Backend2PermissionMap.php,RBAC Backend 2 Adapter V1.0.0,4d9caf5dc2317ea0ec94a6a8c16697219823bab2ad1fbd5eb9356f9b594d45b3,SUPERSEDED,RBAC Backend complément V1.0.0
+app/Modules/IdentityAccess/Application/Backend2PermissionMap.php,RBAC Backend complément V1.0.0,f681b9ce43667a5ae54b9430a9b113108af227213743050c06ffc1338ebf87ba,KEEP,RBAC Backend complément V1.0.0
+app/Modules/IdentityAccess/Application/PermissionChecker.php,Backend 1 base V1.1,642f198d8e6b9f062b845821fc4a51cc854d87dd0d0a2d87d900cbe3964b3a89,SUPERSEDED,RBAC Backend 1 Core V1.0.0
+app/Modules/IdentityAccess/Application/PermissionChecker.php,RBAC Backend 1 Core V1.0.0,a23fa1bc5291b496c73ec616370439a6dab80c9feb5ee9bf76b376ba6fffd8cc,KEEP,RBAC Backend 1 Core V1.0.0
+app/Modules/IdentityAccess/Presentation/Http/LoanReadController.php,Backend complément métier V1.0.0,347f3666a8027189fdf7690713cd587fb94f682c4a9ff3409e22cbe5e9b0a464,IDENTICAL_DUPLICATE,RBAC Backend 1 Core V1.0.0
+app/Modules/IdentityAccess/Presentation/Http/LoanReadController.php,RBAC Backend 1 Core V1.0.0,347f3666a8027189fdf7690713cd587fb94f682c4a9ff3409e22cbe5e9b0a464,KEEP,RBAC Backend 1 Core V1.0.0
+database/seeders/DatabaseSeeder.php,Backend 1 base V1.1,a3758c884e85d24330b527682ace141f5133c5e874ee37755c91e145a501f0ee,SUPERSEDED,RBAC Backend 1 Core V1.0.0
+database/seeders/DatabaseSeeder.php,RBAC Backend 1 Core V1.0.0,199326ef2797ed7c5c9c295ab6267227e0c93f82d9fc1fc43f16e0a668ea88e1,KEEP,RBAC Backend 1 Core V1.0.0
+routes/api.php,Backend 1 base V1.1,3a0d6dba955e8c28ad79cf4689f08fa5fa9ac127dc7765e4b817988fc56593e1,SUPERSEDED,RBAC Backend 1 Core V1.0.0
+routes/api.php,RBAC Backend 1 Core V1.0.0,9f7cb463001bdf3eaaf9ba5b7cb9d601dc630cd1013a5131b2b0928ab5283507,KEEP,RBAC Backend 1 Core V1.0.0
+routes/console.php,Backend 1 base V1.1,8651c531f55538e1696cdd5f2f0c13b76ce6fdfa5acebf39cc04dc70ac48a9f3,SUPERSEDED,Backend complément métier V1.0.0
+routes/console.php,Backend complément métier V1.0.0,355631a76611122a1f6a6e5ec2e047b054d181772b8acdd1c18bc446cf06b0bb,KEEP,Backend complément métier V1.0.0
+tests/Unit/Backend2PermissionMapTest.php,RBAC Backend 2 Adapter V1.0.0,fa8ac0ce3edb9e4eb13e78c22fe24ee66d2467fb517c81e7bbe6d71a9b242154,SUPERSEDED,RBAC Backend complément V1.0.0
+tests/Unit/Backend2PermissionMapTest.php,RBAC Backend complément V1.0.0,9b19044af489cbd549858d2955f78168599b903efd921b5e91b6a72c8aec4860,KEEP,RBAC Backend complément V1.0.0
